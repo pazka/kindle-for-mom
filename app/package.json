@@ -13,6 +13,7 @@
     "test:ui": "node --test ui/test/*.test.js",
     "e2e": "npm run build:ui && node --test --test-concurrency=1 e2e/*.test.mjs",
     "screenshots": "npm run build:ui && node e2e/screenshots.mjs",
+    "visual": "npm run build:ui && node e2e/visual.mjs",
     "check:version": "node scripts/check-version.mjs",
     "tauri": "tauri"
   },
