@@ -132,6 +132,9 @@ test("no update, or no internet: the app starts as usual", async () => {
 
 test("a Kindle with many books: she's told it is detected while its list is read", async () => {
   await withApp([everyday], async (page) => {
+    // #pc-list is in the static page: wait until the first load has rendered, or a plug that
+    // lands during the startup overview is read there and no message is due (CI flake, 2026-11-17)
+    await page.waitForSelector("#pc-empty:not([hidden])");
     await page.evaluate(() => { window.__fake.state.overviewDelay = 3000; window.__fake.plug(); window.__fake.addKindleBook("Hugo, Victor/Les Miserables.mobi", "Les Misérables", "Hugo, Victor"); });
     await page.waitForSelector("#k-reading:not([hidden])");
     assert.match(await page.locator("#k-reading").innerText(), /Liseuse détectée.*première fois/s);

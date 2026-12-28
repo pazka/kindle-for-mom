@@ -83,6 +83,11 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - name: Visual regression (TESTING.md, "Visual use cases")
+        run: npm run visual
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: visual, path: app/e2e/visual/out/, retention-days: 14 }
       - name: Screenshots for review
         if: always()
         run: npm run screenshots

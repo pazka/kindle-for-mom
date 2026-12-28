@@ -3,3 +3,4 @@ node_modules/
 dist/
 app/src-tauri/gen/
 app/e2e/screenshots/
+app/e2e/visual/out/
